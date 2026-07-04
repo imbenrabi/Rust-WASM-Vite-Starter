@@ -1,0 +1,21 @@
+# Sentrux architectural rules for Rust-WASM-Vite-Starter.
+# Enforced by `sentrux check .` && `sentrux gate .` (wired into `make ci`
+# after the build step).
+#
+# sentrux enumerates files via `git ls-files`, so gitignored/untracked
+# generated dirs (pkg/, dist/, target/, node_modules/) are never scanned —
+# no exclude config is needed here.
+#
+# sentrux 0.5.7's constraint field is `max_coupling_score` (a numeric
+# ceiling), not `max_coupling` with a letter grade — unknown TOML keys are
+# silently ignored rather than rejected, so the wrong key name would silently
+# no-op instead of erroring. The generous ceiling (50) is well above the
+# current non-zero baseline (~0.33) per the 'gate prevents regressions,
+# does not force a
+# rewrite' philosophy; tighten later as real cross-module coupling appears.
+
+[constraints]
+max_cycles = 0
+max_coupling_score = 50
+max_cc = 15
+no_god_files = true
