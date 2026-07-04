@@ -1,38 +1,39 @@
 {
-  "name": "wasm_gold_rush",
-  "version": "1.0.0",
-  "description": "wasm gold rush game",
-  "main": "index.js",
+  "name": "wasm_starter",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Rust + WASM + Vite starter",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "prettier-format": "prettier --config .prettierrc 'ts/**/*.ts' --write",
-    "lint": "eslint . --ext .ts",
-    "build": "rimraf dist pkg && webpack",
-    "start": "rimraf dist pkg && webpack-dev-server --open"
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "lint": "oxlint",
+    "knip": "knip",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/imbenrabi/wasm_gold_rush.git"
+    "url": "https://github.com/imbenrabi/Rust-WASM-Webpack-Starter"
   },
-  "author": "",
+  "author": "imbenrabi",
   "license": "ISC",
   "bugs": {
-    "url": "https://github.com/imbenrabi/wasm_gold_rush/issues"
+    "url": "https://github.com/imbenrabi/Rust-WASM-Webpack-Starter/issues"
   },
-  "homepage": "https://github.com/imbenrabi/wasm_gold_rush#readme",
+  "homepage": "https://github.com/imbenrabi/Rust-WASM-Webpack-Starter#readme",
+  "packageManager": "pnpm@11.9.0",
+  "engines": {
+    "node": ">=26"
+  },
   "devDependencies": {
-    "@typescript-eslint/eslint-plugin": "^5.11.0",
-    "@typescript-eslint/parser": "^5.11.0",
-    "@wasm-tool/wasm-pack-plugin": "^1.6.0",
-    "eslint": "^8.8.0",
-    "eslint-config-prettier": "^8.3.0",
-    "eslint-plugin-prettier": "^4.0.0",
-    "html-webpack-plugin": "^5.5.0",
-    "prettier": "^2.5.1",
-    "ts-loader": "^9.2.6",
-    "typescript": "^4.5.5",
-    "webpack": "^5.68.0",
-    "webpack-cli": "^4.9.2",
-    "webpack-dev-server": "^4.7.4"
+    "@types/node": "^26.1.0",
+    "knip": "^6.24.0",
+    "oxlint": "^1.72.0",
+    "prettier": "^3.9.4",
+    "typescript": "^6.0.3",
+    "vite": "^8.1.3",
+    "vitest": "^4.1.9"
   }
 }

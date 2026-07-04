@@ -1,11 +1,11 @@
 [package]
 name = "rust_wasm_webpack_starter"
 version = "0.1.0"
-edition = "2021"
+edition = "2024"
 description = "rust wasm-webpack starter"
 
 [lib]
-crate-type = ["cdylib"]
+crate-type = ["cdylib", "rlib"]
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 [dependencies]
