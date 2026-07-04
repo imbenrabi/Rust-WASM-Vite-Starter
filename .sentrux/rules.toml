@@ -1,4 +1,4 @@
-# Sentrux architectural rules for Rust-WASM-Webpack-Starter.
+# Sentrux architectural rules for Rust-WASM-Vite-Starter.
 # Enforced by `sentrux check .` && `sentrux gate .` (wired into `make ci`
 # after the build step).
 #
@@ -9,8 +9,9 @@
 # sentrux 0.5.7's constraint field is `max_coupling_score` (a numeric
 # ceiling), not `max_coupling` with a letter grade — unknown TOML keys are
 # silently ignored rather than rejected, so the wrong key name would silently
-# no-op instead of erroring. Starting permissive (well above the current
-# baseline of 0.0) per the 'gate prevents regressions, does not force a
+# no-op instead of erroring. The generous ceiling (50) is well above the
+# current non-zero baseline (~0.33) per the 'gate prevents regressions,
+# does not force a
 # rewrite' philosophy; tighten later as real cross-module coupling appears.
 
 [constraints]

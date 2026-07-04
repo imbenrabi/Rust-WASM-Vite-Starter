@@ -5,6 +5,7 @@ import { execSync } from 'node:child_process';
 import { defineConfig, type PluginOption } from 'vite';
 
 const rootDir = dirname(fileURLToPath(import.meta.url));
+const crateDir = resolve(rootDir, '../../crates/wasm-lib');
 
 /**
  * Vite plugin that rebuilds the wasm-bindgen output with wasm-pack.
@@ -20,6 +21,7 @@ function wasmPack(): PluginOption {
     execSync(
       `wasm-pack build --target web ${release ? '--release' : '--dev'}`,
       {
+        cwd: crateDir,
         stdio: 'inherit'
       }
     );
@@ -34,7 +36,7 @@ function wasmPack(): PluginOption {
       build();
     },
     configureServer(server) {
-      server.watcher.add(resolve(rootDir, 'src'));
+      server.watcher.add(resolve(crateDir, 'src'));
       server.watcher.on('change', (file) => {
         if (file.endsWith('.rs')) build();
       });
@@ -45,5 +47,6 @@ function wasmPack(): PluginOption {
 export default defineConfig({
   // Guard prevents wasm-pack from running during vitest runs.
   plugins: process.env.VITEST ? [] : [wasmPack()],
-  test: { environment: 'node', include: ['ts/**/*.test.ts'] }
+  server: { fs: { allow: [resolve(rootDir, '../..')] } },
+  test: { environment: 'node', include: ['src/**/*.test.ts'] }
 });

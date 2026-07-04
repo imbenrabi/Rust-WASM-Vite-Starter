@@ -69,7 +69,7 @@ sentrux-baseline:
 
 .PHONY: clean
 clean:
-	rm -rf dist pkg target node_modules
+	rm -rf apps/web/dist crates/wasm-lib/pkg target node_modules apps/web/node_modules
 
 # ci runs prerequisites left-to-right in this exact order. build is placed
 # before knip and sentrux-check so the project artifacts exist before checks

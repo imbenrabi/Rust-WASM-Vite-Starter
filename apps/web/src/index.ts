@@ -1,4 +1,4 @@
-import init, { greet } from '../pkg/rust_wasm_webpack_starter.js';
+import init, { greet } from '../../../crates/wasm-lib/pkg/wasm_lib.js';
 import { greetingSubject } from './greeting';
 
 /**

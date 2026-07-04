@@ -2,6 +2,12 @@
 
 A TypeScript frontend that calls a Rust crate compiled to WebAssembly, served by a Vite dev server that rebuilds the Rust side on change. One command watches both TypeScript and Rust.
 
+## Structure
+
+- `apps/web` — the Vite + TypeScript frontend
+- `crates/wasm-lib` — the Rust crate compiled to WebAssembly
+- repo root — workspace manifests (`Cargo.toml`, `pnpm-workspace.yaml`, `package.json`) and quality tooling config (knip, oxlint, prettier, sentrux)
+
 ## Prerequisites
 
 - [rustup](https://rustup.rs/) with the stable toolchain. The `wasm32-unknown-unknown` target is automatically installed via the repo's `rust-toolchain.toml`.
@@ -19,14 +25,14 @@ pnpm install
 make dev
 ```
 
-Editing `src/lib.rs` automatically re-runs `wasm-pack` and Vite hot-reloads the result.
+Editing `crates/wasm-lib/src/lib.rs` automatically re-runs `wasm-pack` and Vite hot-reloads the result.
 
 ## Commands
 
 | Command              | Description                           |
 | -------------------- | ------------------------------------- |
 | `make dev`           | Start the Vite dev server             |
-| `make build`         | Type-check and build for production   |
+| `make build`         | Build for production and type-check   |
 | `make preview`       | Preview the production build locally  |
 | `make test`          | Run cargo tests and vitest            |
 | `make lint`          | Run oxlint and cargo clippy           |
