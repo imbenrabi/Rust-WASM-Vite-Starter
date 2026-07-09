@@ -2,11 +2,23 @@
 
 A TypeScript frontend that calls a Rust crate compiled to WebAssembly, served by a Vite dev server that rebuilds the Rust side on change. One command watches both TypeScript and Rust.
 
+## Example implementation
+
+See [rust-wasm-game-of-life](https://github.com/imbenrabi/rust-wasm-game-of-life) — an interactive Conway's Game of Life built from this template, with a React UI driving a canvas and generations computed in Rust.
+
 ## Structure
 
 - `apps/web` — the Vite + TypeScript frontend
 - `crates/wasm-lib` — the Rust crate compiled to WebAssembly
 - repo root — workspace manifests (`Cargo.toml`, `pnpm-workspace.yaml`, `package.json`) and quality tooling config (knip, oxlint, prettier, sentrux)
+
+## LLM agent readiness
+
+Built to be worked on by coding agents as much as by humans:
+
+- **Intent layer** — a sparse hierarchy of [`AGENTS.md`](AGENTS.md) files capturing architectural knowledge the code alone doesn't reveal, built for gradual disclosure: agents start at the root and explore down only the branches they need.
+- **knip** — flags unused dependencies and exports before they accumulate.
+- **sentrux** — an architecture gate that fails CI when the structure drifts from the saved baseline.
 
 ## Prerequisites
 
